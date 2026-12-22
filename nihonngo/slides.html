@@ -1387,6 +1387,284 @@
       font-weight: 700;
       color: var(--ink);
     }
+    /* Q&A Bridge Slides (P08-P10) */
+    .qa-grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1.04fr;
+      gap: 16px;
+    }
+    .p08-art-row {
+      display: grid;
+      gap: 13px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+    .p08-art-row.left { grid-template-columns: 244px 1fr; }
+    .p08-art-row.right { grid-template-columns: 268px 1fr; }
+    .p08-art-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p08-art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+    .qa-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      justify-content: center;
+    }
+    .qa-layer-dark {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      line-height: 1.48;
+    }
+    .qa-layer-dark span { color: #93c5fd; font-size: 11.5px; display: block; margin-top: 2px; }
+    .qa-plus {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ai);
+      line-height: 1.1;
+    }
+    .qa-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 12.6px;
+      line-height: 1.52;
+      color: var(--ink-2);
+    }
+    .qa-box strong { color: var(--ink); }
+    .qa-box.hi {
+      background: #ffffff;
+      border: 1.8px solid var(--ink);
+    }
+    .qa-ul {
+      margin: 5px 0 0;
+      padding-left: 17px;
+    }
+    .qa-ul li { margin-bottom: 3px; }
+    .qa-lv-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 0.88fr 1.32fr 0.92fr;
+      gap: 16px;
+    }
+    .lv-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lv-card.focal {
+      border: 2px solid var(--ink);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+    .lv-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lv-big {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .lv-card.focal .lv-big { color: var(--ai); }
+    .lv-sub-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .lv-sub-badge.hi { color: var(--ai); }
+    .lv-art {
+      height: 132px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .lv-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .lv-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .lv-copy {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .lv-note-bar {
+      border-left: 3px solid var(--line-strong);
+      padding: 4px 0 4px 11px;
+      font-size: 12.2px;
+      line-height: 1.58;
+      color: var(--ink-2);
+    }
+    .lv-note-bar.focal-note {
+      border-left-color: var(--ink);
+      background: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 0 9px 9px 0;
+    }
+    .lv-note-bar strong { color: var(--ink); }
+    .lv-trail {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.4px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      border-left: 2.5px solid var(--ink);
+      padding-left: 11px;
+    }
+    .lv-trail b { color: var(--ink); }
+    .qa-do-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .qa-typo-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .qa-typo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .qa-code-mini {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11.2px;
+      line-height: 1.44;
+      color: var(--ink-2);
+    }
+    .qa-code-mini.good {
+      border: 1.6px solid var(--ink);
+      color: var(--ink);
+    }
+    .qa-code-mini code {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 6px;
+      border-radius: 5px;
+      margin: 4px 0;
+      word-break: break-all;
+    }
+    .qa-loop-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .qa-loop-node {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.44;
+      color: var(--ink-2);
+    }
+    .qa-loop-node.check {
+      background: var(--navy);
+      color: #f8fafc;
+      border-color: var(--navy);
+    }
+    .qa-loop-node.check strong { color: #93c5fd; }
+    .clash-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+    .clash-card.focal {
+      border: 2px solid var(--ink);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    .clash-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .clash-rule {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.46;
+      color: var(--ink-2);
+    }
+    .clash-rule b { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+    .clash-vs {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #b91c1c;
+      letter-spacing: 0.06em;
+    }
+    .clash-boom {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.48;
+    }
+    .clash-boom strong { color: #fde68a; }
     /* P11 Multiplier / Synergy Meeting Lifecycle */
     .syn-ctx-bar {
       background: #f8fafc;
@@ -3423,6 +3701,311 @@
         </aside>
       </section>
 
+      <!-- ==================== P08 (New Q&A 1: Is Antigravity already an Agent?) ==================== -->
+      <section class="slide" data-title="前回 Q&A ①｜Antigravity はもう Agent？">
+        <header class="sh">
+          <div class="sh-top">
+            <p class="eyebrow"><span class="part-pill">前回 Q&amp;A｜ギモン解決</span> Q1 / 3｜Antigravity を使っているけど Agent じゃないの？</p>
+          </div>
+          <h2>はい、もう立派な Agent です！ — <span class="hl-ai">「標準キッチン」を「自分専用」へ</span></h2>
+          <p class="sub-line">純粋なモデル（頭脳）だけではフォルダもブラウザも触れません。Google が最初から強力な道具と知識を載せてくれているんです！</p>
+        </header>
+        <div class="sb" style="gap:10px;">
+          <div class="qa-grid-2">
+            <!-- Left: Shared Standard Kitchen (Antigravity default = General Agent) -->
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px 17px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--line);">
+                <h3 class="ico-title" style="margin:0;font-size:15.5px;"><img class="eico sm" src="img/icons/brain.png" alt="">Antigravity 初期状態</h3>
+                <span class="tag slate">共用・標準キッチン</span>
+              </div>
+
+              <div class="p08-art-row left">
+                <div class="p08-art-frame">
+                  <img src="img/p08-standard-kitchen.png" alt="共用・標準キッチン イラスト">
+                </div>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                  <div class="qa-layer-dark" style="padding:10px 12px;font-size:12px;">
+                    <strong>🧠 純粋なモデル本体＝頭脳だけ</strong>
+                    <span style="font-size:11px;">単体はフォルダもブラウザも触れない</span>
+                  </div>
+                  <div class="qa-plus" style="font-size:11.5px;">＋ Google が最初から追加 ↓</div>
+                  <div class="qa-box" style="padding:9px 11px;font-size:11.8px;line-height:1.48;flex:1;display:flex;flex-direction:column;justify-content:center;">
+                    <strong>🛠️ 汎用ツール ＆ 基礎知識</strong>
+                    <ul class="qa-ul">
+                      <li>フォルダ読込・編集・ブラウザ閲覧</li>
+                      <li>HTML やスライド作成の基本知識</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="qa-box" style="padding:11px 13px;font-size:12.4px;">
+                <strong>🍳 良い鍋と万能レシピ本が揃った「共用・標準キッチン」</strong><br>
+                だから自分の Skill が 0 個でも、<strong>Antigravity 自体がすでに立派な Agent！</strong>
+              </div>
+            </div>
+
+            <!-- Right: Personal Custom Kitchen (Focal) -->
+            <div class="card focus" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px 17px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--line);">
+                <h3 class="ico-title" style="margin:0;font-size:15.5px;"><img class="eico sm" src="img/icons/chef.png" alt="">これから作る自分専用 Agent</h3>
+                <span class="tag ink">自分だけの私房キッチン ★</span>
+              </div>
+
+              <div class="p08-art-row right">
+                <div class="p08-art-frame">
+                  <img src="img/p08-custom-kitchen.png" alt="自分だけの私房キッチン イラスト">
+                </div>
+                <div class="qa-box hi" style="padding:11px 12px;font-size:12px;line-height:1.54;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+                  <strong>👩‍🏫 標準キッチンに「自分らしさ」を足す！</strong>
+                  <ul class="qa-ul">
+                    <li><strong>好みの味：</strong>先生ならではの温かい口調・生徒への配慮</li>
+                    <li><strong>秘伝レシピ：</strong>授業の進め方・添削・出題ルール</li>
+                    <li><strong>特注の専用鍋：</strong>NHK ニュース収集・LINE 下書き・挿絵生成</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="qa-box hi" style="padding:11px 13px;font-size:12.4px;">
+                <strong style="color:var(--ai);">★ ゼロから自作しなくて OK！</strong><br>
+                Google の最強標準キッチンの上に、<strong>先生だけの私房キッチン</strong>を育てていくイメージです！
+              </div>
+            </div>
+          </div>
+
+          <div class="plain-note">
+            <img class="eico xs" src="img/icons/skill.png" alt="">
+            <strong>ひとことまとめ：</strong>
+            <span>Antigravity はすでに汎用 Agent。今日からの話は「その強い根っこの上に、<strong>先生好みのレシピと専用道具を足す方法</strong>」です！</span>
+          </div>
+        </div>
+        <footer class="sf">
+          <span>AI Agent 実践ガイド｜前回 Q&amp;A 補足</span>
+          <span class="pnum">08 / 28</span>
+        </footer>
+        <aside class="speaker-notes" data-lang="ja">
+          <p><span class="hr" data-rt="せんしゅう">先週</span>の<span class="hr" data-rt="つづき">続き</span>に<span class="hr" data-rt="はいる">入る</span><span class="hr" data-rt="まえ">前</span>に、<span class="hr" data-rt="ぜんかい">前回</span><span class="hr" data-rt="せんせい">先生</span>からいただいた <strong>3 つの<span class="hr" data-rt="だいじ">大事</span>なギモン</strong>をスッキリ<span class="hr" data-rt="かいけつ">解決</span>しておきたいと<span class="hr" data-rt="おもいます">思います</span>！</p>
+          <p>1つめ、「<span class="hr" data-rt="わたし">私</span>も Antigravity を<span class="hr" data-rt="つかって">使って</span>いるけど、これって Agent じゃないの？」という<span class="hr" data-rt="しつもん">質問</span>です。<span class="hr" data-rt="こたえ">答え</span>は、<strong>「はい、もう<span class="hr" data-rt="りっぱ">立派</span>な Agent です！」</strong>。<span class="hr" data-rt="じつは">実は</span><span class="hr" data-rt="じゅんすい">純粋</span>な AI モデル<span class="hr" data-rt="ほんたい">本体</span>（Gemini 4 Neon など）だけでは、パソコンのフォルダを<span class="hr" data-rt="よむ">読む</span>ことも、ブラウザを<span class="hr" data-rt="ひらく">開く</span>こともできません。Antigravity は Google が<span class="hr" data-rt="さいしょ">最初</span>から「フォルダ<span class="hr" data-rt="よみこみ">読込</span>・ブラウザ<span class="hr" data-rt="えつらん">閲覧</span>・HTML やスライド<span class="hr" data-rt="さくせい">作成</span>の<span class="hr" data-rt="きそ">基礎</span><span class="hr" data-rt="ちしき">知識</span>」を<span class="hr" data-rt="どうぐ">道具</span>として<span class="hr" data-rt="ついか">追加</span>してくれているんです！</p>
+          <p><span class="hr" data-rt="だい">第</span>6<span class="hr" data-rt="ぺーじ">頁</span>の<span class="hr" data-rt="りょうり">料理</span>でたとえると、Antigravity は Google がくれた<strong>「とても<span class="hr" data-rt="よい">良い</span><span class="hr" data-rt="なべと">鍋と</span><span class="hr" data-rt="ぶあつい">分厚い</span><span class="hr" data-rt="ばんのう">万能</span>レシピ<span class="hr" data-rt="ほん">本</span>が<span class="hr" data-rt="そろった">揃った</span><span class="hr" data-rt="ひょうじゅん">標準</span>キッチン」</strong>です。ただ、<span class="hr" data-rt="せんせい">先生</span>が<span class="hr" data-rt="この">好</span>きな<span class="hr" data-rt="あじつけ">味付け</span>や<span class="hr" data-rt="ひでん">秘伝</span>のレシピ、<span class="hr" data-rt="りょうり">料理</span><span class="hr" data-rt="せんよう">専用</span>の<span class="hr" data-rt="とくちゅう">特注</span><span class="hr" data-rt="なべ">鍋</span>までは<span class="hr" data-rt="はいって">入って</span>いません。だから<span class="hr" data-rt="ぼく">僕</span>たちはゼロから<span class="hr" data-rt="つくる">作る</span>のではなく、この<span class="hr" data-rt="さいきょう">最強</span>の<span class="hr" data-rt="ひょうじゅん">標準</span>キッチンの<span class="hr" data-rt="うえ">上</span>に「<span class="hr" data-rt="せんせい">先生</span>だけの<span class="hr" data-rt="しぼう">私房</span>キッチン」を<span class="hr" data-rt="たして">足して</span>いくんです！</p>
+          <div class="note-sup">
+            <p><span class="sup-tag">畫面補充</span><span class="hr" data-rt="ひだり">左</span>の<span class="hr" data-rt="ず">図</span>を<span class="hr" data-rt="みて">見て</span>みると、<span class="hr" data-rt="いちばんした">一番下</span>のモデル<span class="hr" data-rt="たんたい">単体</span>は「<span class="hr" data-rt="かんがえる">考える</span><span class="hr" data-rt="ずのう">頭脳</span>だけ」で、その<span class="hr" data-rt="うえ">上</span>に Google が<span class="hr" data-rt="さいしょ">最初</span>から<span class="hr" data-rt="のせて">載せて</span>くれた<span class="hr" data-rt="そとづけ">外付け</span>ツール（フォルダ<span class="hr" data-rt="よみこみ">読込</span>・ファイル<span class="hr" data-rt="へんしゅう">編集</span>・ブラウザ<span class="hr" data-rt="えつらん">閲覧</span>・コマンド<span class="hr" data-rt="じっこう">実行</span>）と<span class="hr" data-rt="きそ">基礎</span><span class="hr" data-rt="ちしき">知識</span>が<span class="hr" data-rt="のって">乗って</span>います。だから<span class="hr" data-rt="じぶん">自分</span>の Skill が 0 <span class="hr" data-rt="こ">個</span>でも、もう<span class="hr" data-rt="りっぱ">立派</span>な<span class="hr" data-rt="はんよう">汎用</span> Agent です。</p>
+            <p><span class="hr" data-rt="みぎがわ">右側</span>の「<span class="hr" data-rt="しぼう">私房</span>キッチン<span class="hr" data-rt="か">化</span>」で<span class="hr" data-rt="たして">足して</span>いくのが、① <span class="hr" data-rt="この">好</span>みの<span class="hr" data-rt="あじ">味</span>（<span class="hr" data-rt="あたたかい">温かい</span><span class="hr" data-rt="くちょう">口調</span>・<span class="hr" data-rt="せいと">生徒</span>への<span class="hr" data-rt="はいりょ">配慮</span>）、② <span class="hr" data-rt="いえ">家</span>の<span class="hr" data-rt="ひでん">秘伝</span>レシピ（<span class="hr" data-rt="じゅぎょう">授業</span>の<span class="hr" data-rt="すすめかた">進め方</span>・<span class="hr" data-rt="てんさく">添削</span>・<span class="hr" data-rt="しゅつだい">出題</span><span class="hr" data-rt="しゅうかん">習慣</span>）、③ <span class="hr" data-rt="とくちゅう">特注</span>の<span class="hr" data-rt="せんよう">専用</span><span class="hr" data-rt="なべ">鍋</span>（NHK ニュース<span class="hr" data-rt="じどう">自動</span><span class="hr" data-rt="しゅうしゅう">収集</span>や LINE <span class="hr" data-rt="したがき">下書き</span>など）の 3 つです！</p>
+          </div>
+        </aside>
+        <aside class="speaker-notes" data-lang="zh">
+          <p>【前回 Q&A ①】正面肯定老師「你在用 Antigravity 就已經是 Agent 了！」拆清楚「純模型（只有大腦）」vs「Google 額外給的讀檔/瀏覽器工具與基礎知識」，用「標準廚房 → 私房廚房」完美延續第 6 頁主廚比喻！</p>
+        </aside>
+      </section>
+
+      <!-- ==================== P09 (New Q&A 2: Editorial Big-LV + Illustrated 3 Steps) ==================== -->
+      <section class="slide" data-title="前回 Q&A ②｜「自分の Agent」への 3 ステップ＋記録のコツ">
+        <header class="sh">
+          <div class="sh-top">
+            <p class="eyebrow"><span class="part-pill">前回 Q&amp;A｜ギモン解決</span> Q2 / 3｜どこからが「自分の Agent」？うまく育てるコツは？</p>
+          </div>
+          <h2>専用 Skill を 1 つ作ればもう自分専用！ — <span class="hl-ai">「残し方」でもっと賢くなる</span></h2>
+          <p class="sub-line">先生はもう Lv.1〜Lv.2 に近いかもしれません。何を残すか・分けるかのコツを 3 ステップで整理します！</p>
+        </header>
+        <div class="sb" style="gap:10px;">
+          <div class="qa-lv-grid">
+            <!-- Lv.1 -->
+            <div class="lv-card">
+              <div>
+                <div class="lv-head">
+                  <span class="lv-big">Lv.1</span>
+                  <span class="lv-sub-badge hi">★ 先生はもう Lv.1〜2 かも！</span>
+                </div>
+                <div class="lv-art"><img src="img/p09-lv1.png" alt="Lv.1 最初のレシピを書くイラスト"></div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div>
+                  <h3 class="lv-title">専用 Skill を 1 つ持つ</h3>
+                  <p class="lv-copy">自分のよく使う手順や口調を Skill に保存できた時点で、<strong>もう立派な自分専用 Agent</strong> です。</p>
+                </div>
+                <div class="lv-note-bar">
+                  <strong>例：</strong>添削は ❌ / △ / ◎ で分ける、初級は短文＋ふりがな…など 1 個あれば大成功！
+                </div>
+              </div>
+            </div>
+
+            <!-- Lv.2 (Focal: Memory tips + Humble Hypothesis on HTML vs Pure Text!) -->
+            <div class="lv-card focal">
+              <div>
+                <div class="lv-head">
+                  <span class="lv-big">Lv.2</span>
+                  <span class="lv-sub-badge" style="color:var(--ink);">★ 育てるコツ（残すもの・理由・分離）</span>
+                </div>
+                <div class="lv-art"><img src="img/p09-lv2.png" alt="Lv.2 文章とコードを分けて整理するイラスト"></div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:9px;">
+                <div>
+                  <h3 class="lv-title">「何を書くか・なぜそうするか」を残す</h3>
+                  <p class="lv-copy">
+                    <strong>✅ 残す：</strong>書き方・設計原則と<strong>その理由</strong>、よく起きるミスの原因<br>
+                    <strong>❌ 残さない：</strong>1回限りの一時指示や、矛盾する古いメモ
+                  </p>
+                </div>
+                <div class="lv-note-bar focal-note">
+                  <strong>💡 僕の推測（かも？）：AI がアプリで誤字りやすい理由</strong><br>
+                  長い HTML コードの中に文章が混ざっていると AI も見落としやすい<strong>かも</strong>？<br>
+                  → <strong>中身（純粋な文章リスト）だけ分離</strong>して見直させれば、誤字が減る<strong>かもしれません！</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lv.3 -->
+            <div class="lv-card">
+              <div>
+                <div class="lv-head">
+                  <span class="lv-big">Lv.3</span>
+                  <span class="lv-sub-badge">応用・概念だけで OK</span>
+                </div>
+                <div class="lv-art"><img src="img/p09-lv3.png" alt="Lv.3 虫眼鏡で自己チェックするイラスト"></div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div>
+                  <h3 class="lv-title">最後に「自己チェック」を足す</h3>
+                  <p class="lv-copy">提出前に自分で検品する 1 ステップを置くと、<strong>自律型 Agent</strong> に近づきます。</p>
+                </div>
+                <div class="lv-trail">
+                  <div><b>① 作成：</b>教材やアプリを作る</div>
+                  <div><b>② 🔍 自己チェック（Loop）：</b>誤字・ふりがな漏れを確認 → ダメなら自動修正</div>
+                  <div><b>③ 提出：</b>OK になってから先生へ渡す</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="plain-note">
+            <img class="eico xs" src="img/icons/memory.png" alt="">
+            <strong>今日からの実戦テク：</strong>
+            <span>AI にルールを教えるときは<strong>「こうして」だけでなく「なぜなら〜だから」と理由も一言添える</strong>と、応用力がグッと上がります！</span>
+          </div>
+        </div>
+        <footer class="sf">
+          <span>AI Agent 実践ガイド｜前回 Q&amp;A 補足</span>
+          <span class="pnum">09 / 28</span>
+        </footer>
+        <aside class="speaker-notes" data-lang="ja">
+          <p>2つめのギモン、「じゃあ、どこからが『<span class="hr" data-rt="じぶん">自分</span><span class="hr" data-rt="せんよう">専用</span>の Agent』になるの？」です。<span class="hr" data-rt="じつは">実は</span>すごくシンプルで、<span class="hr" data-rt="ひだり">左</span>の Lv.1 みたいに、<strong><span class="hr" data-rt="せんせい">先生</span>が<span class="hr" data-rt="じぶん">自分</span>の<span class="hr" data-rt="せんよう">専用</span> Skill を 1 つ<span class="hr" data-rt="つくれた">作れた</span><span class="hr" data-rt="じてん">時点</span>で、もう<span class="hr" data-rt="りっぱ">立派</span>な<span class="hr" data-rt="じぶん">自分</span><span class="hr" data-rt="せんよう">専用</span> Agent</strong> です！もしかしたら<span class="hr" data-rt="せんせい">先生</span>はもう Lv.2 に<span class="hr" data-rt="ちかい">近い</span>かもしれませんね。</p>
+          <p>さらに<span class="hr" data-rt="かしこく">賢く</span><span class="hr" data-rt="そだてる">育てる</span>コツが<span class="hr" data-rt="まんなか">真ん中</span>の Lv.2 です！<span class="hr" data-rt="なにを">何を</span><span class="hr" data-rt="のこして">残して</span><span class="hr" data-rt="なにを">何を</span><span class="hr" data-rt="のこさない">残さない</span>かが<span class="hr" data-rt="だいじ">大事</span>で、<span class="hr" data-rt="のこすべき">残すべき</span>は「<span class="hr" data-rt="じぶん">自分</span>の<span class="hr" data-rt="かきかた">書き方</span>・<span class="hr" data-rt="せっけい">設計</span><span class="hr" data-rt="げんそく">原則</span>（<span class="hr" data-rt="なかみ">中身</span>と<span class="hr" data-rt="わくぐみ">枠組み</span>を<span class="hr" data-rt="わける">分ける</span>）と<strong>なぜそうするかの<span class="hr" data-rt="りゆう">理由</span></strong>」、それに「ミスした<span class="hr" data-rt="げんいん">原因</span>」です。<span class="hr" data-rt="ぎゃくに">逆に</span> 1 <span class="hr" data-rt="かい">回</span><span class="hr" data-rt="かぎり">限り</span>の<span class="hr" data-rt="いちじ">一時</span><span class="hr" data-rt="しじ">指示</span>や<span class="hr" data-rt="ふるい">古い</span><span class="hr" data-rt="むじゅん">矛盾</span>メモは<span class="hr" data-rt="のこさない">残さない</span><span class="hr" data-rt="かた">方</span>がスッキリします。</p>
+          <p>ここで 1 つ、<strong>あくまで<span class="hr" data-rt="ぼく">僕</span>の<span class="hr" data-rt="すいそく">推測</span></strong>なんですが……<span class="hr" data-rt="せんせい">先生</span>が<span class="hr" data-rt="いぜん">以前</span>「AI がアプリの<span class="hr" data-rt="なか">中</span>でよく<span class="hr" data-rt="ごじ">誤字</span>る」とおっしゃっていましたよね？もしかすると、<span class="hr" data-rt="ながい">長い</span> HTML コードの<span class="hr" data-rt="なか">中</span>に<span class="hr" data-rt="ぶんしょう">文章</span>が<span class="hr" data-rt="まざって">混ざって</span>いるせいかもしれません。<span class="hr" data-rt="なかみ">中身</span>（<span class="hr" data-rt="じゅんすい">純粋</span>な<span class="hr" data-rt="ぶんしょう">文章</span>リスト）と<span class="hr" data-rt="わくぐみ">枠組み</span>（HTML）を<span class="hr" data-rt="わけて">分けて</span>、<span class="hr" data-rt="じゅんすい">純粋</span>な<span class="hr" data-rt="ぶんしょう">文章</span>だけを<span class="hr" data-rt="みなおさせたら">見直させたら</span>、AI も<span class="hr" data-rt="ごじ">誤字</span>を<span class="hr" data-rt="みつけやすく">見つけやすく</span>なる<strong>かもしれません</strong>！さらに<span class="hr" data-rt="みぎ">右</span>の Lv.3 のように「<span class="hr" data-rt="ていしゅつ">提出</span><span class="hr" data-rt="まえ">前</span>の<span class="hr" data-rt="じこ">自己</span>チェック<span class="hr" data-rt="かんもん">関門</span>（Loop）」を 1 つ<span class="hr" data-rt="おく">置く</span>と<span class="hr" data-rt="じりつ">自律</span><span class="hr" data-rt="がた">型</span>に<span class="hr" data-rt="ちかづきます">近づきます</span>（ここは「<span class="hr" data-rt="さいご">最後</span>に<span class="hr" data-rt="じぶん">自分</span>で<span class="hr" data-rt="けんぴん">検品</span>させる」という<span class="hr" data-rt="がいねん">概念</span>だけで OK です！）。</p>
+          <div class="note-sup">
+            <p><span class="sup-tag">畫面補充</span><span class="hr" data-rt="まんなか">真ん中</span><span class="hr" data-rt="した">下</span>の<span class="hr" data-rt="ひかく">比較</span>はあくまで<span class="hr" data-rt="かせつ">仮説</span>ですが、<span class="hr" data-rt="ひだり">左</span>のバツみたいに HTML タグと<span class="hr" data-rt="にほんご">日本語</span>が<span class="hr" data-rt="まざった">混ざった</span><span class="hr" data-rt="ながい">長い</span>コードの<span class="hr" data-rt="なか">中</span>から<span class="hr" data-rt="ごじさがし">誤字探し</span>をするより、<span class="hr" data-rt="みぎ">右</span>の<span class="hr" data-rt="にじゅうまる">二重丸</span>みたいに<span class="hr" data-rt="じゅんすい">純粋</span>な<span class="hr" data-rt="ぶんしょう">文章</span>リストだけを<span class="hr" data-rt="みる">見る</span><span class="hr" data-rt="かた">方</span>が、<span class="hr" data-rt="にんげん">人間</span>でも AI でもずっとチェックしやすいかもしれませんよね！</p>
+            <p><span class="hr" data-rt="みぎ">右</span>の Lv.3「<span class="hr" data-rt="じこ">自己</span>チェック<span class="hr" data-rt="かんもん">関門</span>」も<span class="hr" data-rt="むずかしい">難しい</span>プログラムではなく、「① <span class="hr" data-rt="さぎょう">作業</span><span class="hr" data-rt="じっこう">実行</span> → ② <span class="hr" data-rt="ごじ">誤字</span>・ふりがな<span class="hr" data-rt="もれ">漏れ</span>・<span class="hr" data-rt="がめん">画面</span><span class="hr" data-rt="くずれ">崩れ</span>を<span class="hr" data-rt="じぶん">自分</span>で<span class="hr" data-rt="かくにん">確認</span>し、ダメなら<span class="hr" data-rt="じどう">自動</span>で<span class="hr" data-rt="なおす">直す</span> → ③ OK になってから<span class="hr" data-rt="せんせい">先生</span>へ<span class="hr" data-rt="ていしゅつ">提出</span>」という 1 ステップをルールに<span class="hr" data-rt="たす">足す</span>だけです！</p>
+          </div>
+          <div class="note-ask"><strong>※ 互動提問：</strong>「あくまで<span class="hr" data-rt="ぼく">僕</span>の<span class="hr" data-rt="すいそく">推測</span>なんですが、<span class="hr" data-rt="せんせい">先生</span>が<span class="hr" data-rt="いま">今</span>まで<span class="hr" data-rt="つくって">作って</span>いたアプリも、<span class="hr" data-rt="ぶんしょう">文章</span>データだけ<span class="hr" data-rt="べつ">別</span>ファイルに<span class="hr" data-rt="わけて">分けて</span>チェックさせたら、<span class="hr" data-rt="ごじ">誤字</span>が<span class="hr" data-rt="へる">減る</span>かもしれませんよね？」</div>
+        </aside>
+        <aside class="speaker-notes" data-lang="zh">
+          <p>【前回 Q&A ②】強調老師可能已經在 Lv.1–Lv.2 之間！重點講 Lv.2「該記什麼＋記理由／不該記雜訊」，並以溫和推測口吻分享「會不會是因為 HTML 跟文章混在一起才容易漏錯字？」假設，最後輕輕點過 Lv.3 自我檢查站概念。</p>
+          <div class="note-ask"><strong>互動停頓：</strong>可自然停下來拋出左側日文提問。</div>
+        </aside>
+      </section>
+
+      <!-- ==================== P10 (New Q&A 3: Do we need many Agents? Knowledge Clash Examples) ==================== -->
+      <section class="slide" data-title="前回 Q&A ③｜Agent はたくさん必要？「知識のケンカ」実例">
+        <header class="sh">
+          <div class="sh-top">
+            <p class="eyebrow"><span class="part-pill">前回 Q&amp;A｜ギモン解決</span> Q3 / 3｜どうして何個も Agent を作るの？</p>
+          </div>
+          <h2>無理に増やさなくて OK！分ける理由は<span class="hl-ai">「共用」と「知識のケンカ防止」</span></h2>
+          <p class="sub-line">※ 下はあくまでイメージ用のたとえ例です。今の賢い AI なら起きないことも多いので過度な細分化は不要！「混ぜて変だな」と感じたときだけで OK！</p>
+        </header>
+        <div class="sb" style="gap:11px;">
+          <!-- Top 3-reason strip -->
+          <div class="syn-ctx-bar">
+            <div class="syn-ctx-left">
+              <img class="eico xs" src="img/icons/tools.png" alt="">
+              <span>あえて分ける 3 つの理由：</span>
+            </div>
+            <div class="syn-ctx-chips">
+              <span>① 複数案件で共用（挿絵など）</span>
+              <span>② 役割・ルールの衝突防止（★最重要）</span>
+              <span>③ トークン節約 ＆ 個人情報隔離</span>
+            </div>
+          </div>
+
+          <!-- 3 Vivid Knowledge Clash Examples (Non-over-splitting!) -->
+          <div class="grid-3" style="flex:1;min-height:0;">
+            <!-- Clash 1 (Focal: Privacy & Role Boundary!) -->
+            <div class="clash-card focal">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                  <strong style="font-size:14px;color:var(--ink);white-space:nowrap;">たとえ ①｜生徒カルテ ⚔️ 公開教材</strong>
+                  <span class="tag ink" style="white-space:nowrap;">★ プライバシー</span>
+                </div>
+                <div class="clash-pair">
+                  <div class="clash-rule"><b>部屋 A（内部・生徒アシスタント）</b>個人の近況・弱点・録音メモを詳しく記憶して管理</div>
+                  <div class="clash-vs">⚔️ 混ぜると危ない例 ⚔️</div>
+                  <div class="clash-rule"><b>部屋 B（対外・公開教材や SNS）</b>誰に見られても安全な形で広くシェア・発信する</div>
+                </div>
+              </div>
+              <div class="clash-boom">
+                <strong>💡 もし混ぜると…</strong>うっかり生徒さんの個人エピソードやメモが公開資料に紛れ込むリスク！部屋自体を分ければ安心。
+              </div>
+            </div>
+
+            <!-- Clash 2: LINE vs Coding -->
+            <div class="clash-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                  <strong style="font-size:14px;color:var(--ink);white-space:nowrap;">たとえ ②｜LINE 週報 ⚔️ アプリ開発</strong>
+                  <span class="tag slate" style="white-space:nowrap;">口調の違い</span>
+                </div>
+                <div class="clash-pair">
+                  <div class="clash-rule"><b>部屋 A（生徒への LINE 下書き）</b>温かく親しみやすい・絵文字 OK・会話トーン</div>
+                  <div class="clash-vs">⚔️ ぶつかりやすい例 ⚔️</div>
+                  <div class="clash-rule"><b>部屋 B（Web アプリ開発）</b>冷静・簡潔・厳密なコード構造・余計な装飾なし</div>
+                </div>
+              </div>
+              <div class="clash-boom">
+                <strong>💡 もし混ぜると…</strong>開発中に余計な応援文や絵文字が混ざったり、逆に LINE が仕様書みたいに硬くなる可能性も（※AI 次第）。
+              </div>
+            </div>
+
+            <!-- Clash 3: Visual Styles -->
+            <div class="clash-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                  <strong style="font-size:14px;color:var(--ink);white-space:nowrap;">たとえ ③｜単語カード ⚔️ 物語挿絵</strong>
+                  <span class="tag slate" style="white-space:nowrap;">画風の違い</span>
+                </div>
+                <div class="clash-pair">
+                  <div class="clash-rule"><b>案件 A（日本語単語カード）</b>極簡・白背景・3色制限・背景の描き込み禁止</div>
+                  <div class="clash-vs">⚔️ ぶつかりやすい例 ⚔️</div>
+                  <div class="clash-rule"><b>案件 B（ストーリー挿絵）</b>高彩度・映画風ライティング・豊かな背景世界</div>
+                </div>
+              </div>
+              <div class="clash-boom">
+                <strong>💡 もし混ぜると…</strong>前の案件の記憶に引っ張られ、シンプルな単語カードの画風がブレることも（※だから imageMaker で分離管理）。
+              </div>
+            </div>
+          </div>
+
+          <div class="plain-note">
+            <img class="eico xs" src="img/icons/assistant.png" alt="">
+            <strong>過度な細分化は不要！</strong>
+            <span>同じ「教材づくり」の中のレベル違い（N4 / N1 等）なら 1 つの Agent 内の設定で十分対応できます！本当に役割が違うときだけ分ければ OK →</span>
+          </div>
+        </div>
+        <footer class="sf">
+          <span>AI Agent 実践ガイド｜前回 Q&amp;A 補足</span>
+          <span class="pnum">10 / 28</span>
+        </footer>
+        <aside class="speaker-notes" data-lang="ja">
+          <p>3つめのギモン、「Agent って<span class="hr" data-rt="なんこ">何個</span>も<span class="hr" data-rt="つくらない">作らない</span>とダメなの？」です。<span class="hr" data-rt="けつろん">結論</span>から<span class="hr" data-rt="いうと">言うと</span>、<strong><span class="hr" data-rt="むり">無理</span>にたくさん<span class="hr" data-rt="つくらなくて">作らなくて</span><span class="hr" data-rt="だいじょうぶ">大丈夫</span>です！<span class="hr" data-rt="ふだん">普段</span>は 1〜2 <span class="hr" data-rt="こ">個</span>で<span class="hr" data-rt="じゅうぶん">十分</span></strong>です。</p>
+          <p>あえて<span class="hr" data-rt="へや">部屋</span>を<span class="hr" data-rt="わける">分ける</span><span class="hr" data-rt="りゆう">理由</span>は<span class="hr" data-rt="うえ">上</span>の 3 つだけ。① <span class="hr" data-rt="ふくすう">複数</span><span class="hr" data-rt="あんけん">案件</span>で<span class="hr" data-rt="きょうよう">共用</span>したいとき（<span class="hr" data-rt="ぼく">僕</span>の<span class="hr" data-rt="がぞうせいせい">画像生成</span>など）、② トークン<span class="hr" data-rt="せつやく">節約</span>と<span class="hr" data-rt="こじんじょうほう">個人情報</span><span class="hr" data-rt="かくり">隔離</span>、そして ③ <strong>まったく<span class="hr" data-rt="べつの">別の</span><span class="hr" data-rt="やくわり">役割</span>やルールが<span class="hr" data-rt="おなじ">同じ</span><span class="hr" data-rt="へや">部屋</span>でケンカするのを<span class="hr" data-rt="ふせぐ">防ぐ</span>ため</strong>です。</p>
+          <p><span class="hr" data-rt="した">下</span>の 3 つは<strong>あくまでイメージ<span class="hr" data-rt="よう">用</span>のたとえ<span class="hr" data-rt="れい">例</span></strong>で、<span class="hr" data-rt="いま">今</span>の<span class="hr" data-rt="かしこい">賢い</span> AI なら<span class="hr" data-rt="おきない">起きない</span>ことも<span class="hr" data-rt="おおい">多い</span>です！だから<span class="hr" data-rt="おなじ">同じ</span>「<span class="hr" data-rt="きょうざい">教材</span>づくり」の<span class="hr" data-rt="なか">中</span>でレベルごとに<span class="hr" data-rt="こまかく">細かく</span><span class="hr" data-rt="ぶん">分</span>けすぎる<span class="hr" data-rt="ひつよう">必要</span>はありません。「<span class="hr" data-rt="せいと">生徒</span>カルテと<span class="hr" data-rt="こうかい">公開</span><span class="hr" data-rt="しりょう">資料</span>を<span class="hr" data-rt="まぜたくない">混ぜたくない</span>」とか「<span class="hr" data-rt="まぜて">混ぜて</span>みたらちょっと<span class="hr" data-rt="へん">変</span>だな」と<span class="hr" data-rt="かん">感</span>じたときだけ<span class="hr" data-rt="ぶん">分</span>ければ OK ですよ！</p>
+          <div class="note-sup">
+            <p><span class="sup-tag">畫面補充</span><span class="hr" data-rt="ひだり">左</span>のたとえ ①「<span class="hr" data-rt="せいと">生徒</span>カルテ vs <span class="hr" data-rt="こうかい">公開</span><span class="hr" data-rt="よう">用</span><span class="hr" data-rt="きょうざい">教材</span>」が<span class="hr" data-rt="いちばん">一番</span>わかりやすいプライバシー<span class="hr" data-rt="きょうかい">境界</span>の<span class="hr" data-rt="れい">例</span>です。<span class="hr" data-rt="こじん">個人</span>の<span class="hr" data-rt="きんきょう">近況</span>や<span class="hr" data-rt="じゃくてん">弱点</span>を<span class="hr" data-rt="おぼえる">覚える</span><span class="hr" data-rt="へや">部屋</span>と、<span class="hr" data-rt="そと">外</span>に<span class="hr" data-rt="こうかい">公開</span>する<span class="hr" data-rt="しりょう">資料</span>の<span class="hr" data-rt="へや">部屋</span>を<span class="hr" data-rt="わけて">分けて</span>おけば、うっかり<span class="hr" data-rt="こじん">個人</span>エピソードが<span class="hr" data-rt="まぎれこむ">紛れ込む</span><span class="hr" data-rt="しんぱい">心配</span>がなくなります。</p>
+            <p><span class="hr" data-rt="まんなか">真ん中</span>のたとえ ②「LINE <span class="hr" data-rt="しゅうほう">週報</span> vs Web アプリ<span class="hr" data-rt="かいはつ">開発</span>」は<span class="hr" data-rt="やくわり">役割</span>と<span class="hr" data-rt="くちょう">口調</span>の<span class="hr" data-rt="ちがい">違い</span>、<span class="hr" data-rt="みぎ">右</span>のたとえ ③「<span class="hr" data-rt="たんご">単語</span>カード vs <span class="hr" data-rt="ものがたり">物語</span><span class="hr" data-rt="さしえ">挿絵</span>」は<span class="hr" data-rt="がふう">画風</span>の<span class="hr" data-rt="ちがい">違い</span>の<span class="hr" data-rt="れい">例</span>です。どれも<span class="hr" data-rt="かならず">必ず</span><span class="hr" data-rt="おきる">起きる</span>わけではないですが、<span class="hr" data-rt="おおきく">大きく</span><span class="hr" data-rt="やくわり">役割</span>が<span class="hr" data-rt="ちがう">違う</span><span class="hr" data-rt="しごと">仕事</span>は<span class="hr" data-rt="わけて">分けて</span>おくと<span class="hr" data-rt="あんしん">安心</span>、くらいの<span class="hr" data-rt="かんかく">感覚</span>で OK です！それでは<span class="hr" data-rt="だい">第</span>2<span class="hr" data-rt="ぶ">部</span>で<span class="hr" data-rt="ぼく">僕</span>の<span class="hr" data-rt="じつれい">実例</span>を<span class="hr" data-rt="みて">見て</span>みましょう。</p>
+          </div>
+        </aside>
+        <aside class="speaker-notes" data-lang="zh">
+          <p>【前回 Q&A ③】特別強調「下方 3 例只是舉例、現在 AI 不一定會發生、不要過度細分！」拿掉可能造成過度切分的 N4 vs N1，改以「學生隱私檔案 vs 對外公開教材」＋「LINE 溫馨口吻 vs 寫程式」＋「不同畫風」3 個真正角色不同的例子說明！</p>
+        </aside>
+      </section>
+
       <!-- ==================== P08 (PART 02 Cover with 3 Studio Illustrations) ==================== -->
       <section class="slide" data-title="第2部｜僕の実例 3 選">
         <div class="sec-cover" style="padding: 0 24px;">
@@ -3456,7 +4039,7 @@
               </div>
             </div>
           </div>
-          <div class="p8-foot-note">＋ 最後に「いつ別 Agent に切り出すべきか？」3 つの判断サイン（P16）も整理します →</div>
+          <div class="p8-foot-note">＋ 最後に「いつ別 Agent に切り出すべきか？」3 つの判断サイン（P20）も整理します →</div>
         </div>
         <footer class="sf">
           <span>AI Agent 実践ガイド｜第2部 僕の実例 3選</span>
@@ -4760,7 +5343,7 @@
             <p class="eyebrow"><span class="part-pill">第3部｜先生用 2つの設計図</span> 案 ②｜パーソナル授業アシスタント</p>
           </div>
           <h2>生徒一人ひとりを覚えてくれる、<span class="hl-ai">先生専属の相棒 Agent</span></h2>
-          <p class="sub-line">さっきの「僕の仕事用アシスタント（P09・P10）」と同じ仕組みを、先生のレッスン運営に丸ごと応用！</p>
+          <p class="sub-line">さっきの「僕の仕事用アシスタント（P12〜P14）」と同じ仕組みを、先生のレッスン運営に丸ごと応用！</p>
         </header>
         <div class="sb">
           <div class="swim4">
@@ -4832,7 +5415,7 @@
           <span class="pnum">14 / 17</span>
         </footer>
         <aside class="speaker-notes" data-lang="ja">
-          <p>2つめは「パーソナル<span class="hr" data-rt="じゅぎょう">授業</span>アシスタント」です！さっきの<span class="hr" data-rt="ぼく">僕</span>の<span class="hr" data-rt="しごとよう">仕事用</span>アシスタント（P09・P10）と<span class="hr" data-rt="おなじ">同じ</span><span class="hr" data-rt="しくみ">仕組み</span>を、<span class="hr" data-rt="せんせい">先生</span>のレッスン<span class="hr" data-rt="うんえい">運営</span>に<span class="hr" data-rt="まるごと">丸ごと</span><span class="hr" data-rt="おうよう">応用</span>します。</p>
+          <p>2つめは「パーソナル<span class="hr" data-rt="じゅぎょう">授業</span>アシスタント」です！さっきの<span class="hr" data-rt="ぼく">僕</span>の<span class="hr" data-rt="しごとよう">仕事用</span>アシスタント（P12〜P14）と<span class="hr" data-rt="おなじ">同じ</span><span class="hr" data-rt="しくみ">仕組み</span>を、<span class="hr" data-rt="せんせい">先生</span>のレッスン<span class="hr" data-rt="うんえい">運営</span>に<span class="hr" data-rt="まるごと">丸ごと</span><span class="hr" data-rt="おうよう">応用</span>します。</p>
           <p><span class="hr" data-rt="せいと">生徒</span>さんが<span class="hr" data-rt="ふえる">増える</span>と、<span class="hr" data-rt="だれ">誰</span>がいつ<span class="hr" data-rt="りょこう">旅行</span>に<span class="hr" data-rt="いく">行く</span>とか、<span class="hr" data-rt="だれ">誰</span>がどの<span class="hr" data-rt="じょし">助詞</span>をよく<span class="hr" data-rt="まちがえ">間違え</span>るとか、<span class="hr" data-rt="ぜんぶおぼえて">全部覚えて</span>おくのは<span class="hr" data-rt="ほんとうに">本当に</span><span class="hr" data-rt="たいへん">大変</span>ですよね。この Agent に<span class="hr" data-rt="じゅぎょう">授業</span>の<span class="hr" data-rt="ろくおん">録音</span>か 5 <span class="hr" data-rt="いく">行く</span>らいのメモを<span class="hr" data-rt="いれる">入れる</span>だけで、<span class="hr" data-rt="せいと">生徒</span>ごとのカルテを<span class="hr" data-rt="じどう">自動</span><span class="hr" data-rt="こうしん">更新</span>して、<span class="hr" data-rt="つぎ">次</span>の<span class="hr" data-rt="じゅんび">準備</span>を 4 <span class="hr" data-rt="てん">点</span>セットで<span class="hr" data-rt="いっかつせいせい">一括生成</span>してくれます！</p>
           <div class="note-sup">
             <p><span class="sup-tag">畫面補充</span><span class="hr" data-rt="ひだり">左</span>から 4 ステップを<span class="hr" data-rt="かくにん">確認</span>すると、STEP 1 は<span class="hr" data-rt="ろくおん">録音</span>から<span class="hr" data-rt="じどう">自動</span><span class="hr" data-rt="もじおこし">文字起こし</span>するルート A と、<span class="hr" data-rt="じゅぎょう">授業</span><span class="hr" data-rt="あと">後</span>の 5 <span class="hr" data-rt="ぎょう">行</span>メモや Zoom ログを<span class="hr" data-rt="はる">貼る</span>だけのルート B の<span class="hr" data-rt="りょうほう">両方</span>に<span class="hr" data-rt="たいおう">対応</span>。STEP 2 は students/S01.md に「<span class="hr" data-rt="がくしゅうめん">学習面</span>（<span class="hr" data-rt="ぼご">母語</span>・レベル・<span class="hr" data-rt="もくひょう">目標</span>・<span class="hr" data-rt="かいぜん">改善</span><span class="hr" data-rt="ついせき">追跡</span>）」と「<span class="hr" data-rt="かんけいめん">関係面</span>（<span class="hr" data-rt="しごと">仕事</span>・<span class="hr" data-rt="しゅみ">趣味</span>・<span class="hr" data-rt="かぞく">家族</span>・<span class="hr" data-rt="りょこう">旅行</span>や<span class="hr" data-rt="しけん">試験</span>の<span class="hr" data-rt="きんきょう">近況</span>）」を<span class="hr" data-rt="まいかい">毎回</span><span class="hr" data-rt="ちくせき">蓄積</span>します。</p>
@@ -5164,7 +5747,7 @@
   <aside class="overlay" id="overviewPanel" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
     <div class="modal" style="width:min(1040px,95vw);">
       <div class="modal-hd">
-        <h3 id="ovTitle">スライド一覧（全 25 ページ）</h3>
+        <h3 id="ovTitle">スライド一覧（全 28 ページ）</h3>
         <div class="modal-acts">
           <button type="button" class="close-btn" data-close aria-label="閉じる">×</button>
         </div>
@@ -5190,7 +5773,7 @@
           <kbd>←</kbd><span>前のスライド</span>
           <kbd>N</kbd><span>講師メモ（日文・中文・雙語）</span>
           <kbd>H</kbd><span>講師メモの高さ切替（普通 / 高）</span>
-          <kbd>O</kbd><span>全 25 ページ一覧</span>
+          <kbd>O</kbd><span>全 28 ページ一覧</span>
           <kbd>F</kbd><span>全画面モード（画面共有に最適）</span>
           <kbd>Home / End</kbd><span>最初・最後のページへ</span>
           <kbd>Esc</kbd><span>パネルを閉じる</span>
