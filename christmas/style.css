@@ -1,0 +1,562 @@
+/* ============================================================
+   3 Independent Interactive Christmas Cards — Mobile-First 9:16
+   Editorial Switcher UI · Borderless Typography per Scene
+   ============================================================ */
+
+:root {
+  --champagne: #fbf4e3;
+  --champagne-soft: rgba(251, 244, 227, 0.78);
+  --gold-foil: #f5d388;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #101824;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Soft Ambient Backdrop (Desktop Margins Only) ---------- */
+.ambient-bg {
+  position: fixed;
+  inset: -44px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(42px) saturate(1.08) brightness(0.42);
+  transform: scale(1.12);
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-silk);
+}
+
+.ambient-layer.is-active {
+  opacity: 1;
+}
+
+/* ---------- Main 9:16 Stage ---------- */
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #1a2433;
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .stage {
+    height: min(96dvh, 980px);
+    width: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    box-shadow:
+      0 34px 96px rgba(5, 10, 20, 0.62),
+      0 0 0 1px rgba(255, 250, 240, 0.1);
+  }
+}
+
+.scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* ============================================================
+   Borderless Graphic-Design Finale Overlay (Per-Scene Poise)
+   ============================================================ */
+.poster-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-silk);
+}
+
+/* Whisper-soft, edge-less atmospheric dark scrim behind Merry Christmas (never looks like a box!) */
+.poster-finale::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 76% 24% at 50% 14%,
+    rgba(6, 12, 22, 0.44) 0%,
+    rgba(6, 12, 22, 0.18) 54%,
+    rgba(6, 12, 22, 0) 100%
+  );
+}
+
+/* Scene 01 (Oil-Painted Sheep & Meadow): soft dark scrim behind upper-left title */
+body[data-scene="1"] .poster-finale::before {
+  background: radial-gradient(
+    ellipse 70% 24% at 28% 19%,
+    rgba(8, 18, 12, 0.42) 0%,
+    rgba(8, 18, 12, 0.16) 56%,
+    rgba(8, 18, 12, 0) 100%
+  );
+}
+
+/* Scene 02 (Pixel Stream): soft dark scrim behind upper-right title */
+body[data-scene="2"] .poster-finale::before {
+  background: radial-gradient(
+    ellipse 70% 24% at 74% 16%,
+    rgba(6, 14, 22, 0.46) 0%,
+    rgba(6, 14, 22, 0.18) 56%,
+    rgba(6, 14, 22, 0) 100%
+  );
+}
+
+/* Whisper-soft bottom gradient behind HAKU signature */
+.poster-finale::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 118px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(6, 12, 22, 0.44) 0%,
+    rgba(6, 12, 22, 0.15) 54%,
+    rgba(6, 12, 22, 0) 100%
+  );
+}
+
+body[data-mode="night"] .poster-finale,
+body[data-finale="true"] .poster-finale {
+  opacity: 1;
+}
+
+/* Topmost Geometric 8-Point Polaris Star locked dynamically above each scene's tree */
+.crown-star-anchor {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  width: 21%;
+  max-width: 96px;
+  transform: translate(-50%, -50%) scale(0.32) rotate(-18deg);
+  opacity: 0;
+  transition:
+    transform 1.75s var(--ease-reveal) 0.15s,
+    opacity 1.15s ease 0.15s;
+  will-change: transform, opacity;
+}
+
+body[data-finale="true"] .crown-star-anchor {
+  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+.crown-star-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+@keyframes crownBreathe {
+  0%, 100% { opacity: 0.76; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.star-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crownBreathe 4.4s ease-in-out infinite;
+}
+
+.star-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-dasharray: 4 5;
+  animation: orbitSpin 42s linear infinite;
+}
+
+.crown-star-anchor,
+.poster-type,
+.poster-colophon {
+  z-index: 2;
+}
+
+/* Base Editorial Typography Lockup */
+.poster-type {
+  position: absolute;
+  top: 9%;
+  left: 8%;
+  right: 8%;
+  text-align: center;
+  color: var(--champagne);
+  transform: translateY(14px);
+  opacity: 0;
+  filter: blur(5px);
+  transition:
+    transform 1.8s var(--ease-reveal) 0.7s,
+    opacity 1.6s ease 0.7s,
+    filter 1.6s ease 0.7s;
+}
+
+/* Scene 01 (Oil-Painted Sheep & Meadow): left-aligned in the generous upper-left oil meadow */
+body[data-scene="1"] .poster-type {
+  top: 13%;
+  left: 8%;
+  right: auto;
+  width: 58%;
+  text-align: left;
+}
+
+body[data-scene="1"] .poster-kicker {
+  justify-content: flex-start;
+}
+
+/* Scene 02 (Pixel Stream): right-aligned subtly over calm starry stream/trees */
+body[data-scene="2"] .poster-type {
+  top: 9.5%;
+  left: auto;
+  right: 7%;
+  width: 58%;
+  text-align: right;
+}
+
+body[data-scene="2"] .poster-kicker {
+  justify-content: flex-end;
+}
+
+/* Scene 03 (Circular Coastal Plaza): centered high in the starry coastal sky */
+body[data-scene="3"] .poster-type {
+  top: 8.5%;
+  left: 8%;
+  right: 8%;
+  text-align: center;
+}
+
+body[data-finale="true"] .poster-type {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+}
+
+.poster-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kicker-rule {
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-foil));
+  opacity: 0.78;
+}
+
+.kicker-rule-r {
+  background: linear-gradient(270deg, transparent, var(--gold-foil));
+}
+
+.kicker-dot {
+  display: inline-block;
+  width: 3.5px;
+  height: 3.5px;
+  background: var(--gold-foil);
+  transform: rotate(45deg);
+}
+
+.kicker-meta {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: clamp(10px, 2.5vw, 12px);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  color: var(--champagne-soft);
+}
+
+.poster-title {
+  font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  font-weight: 300;
+  line-height: 0.94;
+  text-shadow:
+    0 1px 8px rgba(6, 12, 22, 0.56),
+    0 4px 24px rgba(6, 12, 22, 0.52);
+}
+
+.title-merry {
+  display: block;
+  font-style: italic;
+  font-size: clamp(36px, 9.8vw, 52px);
+  letter-spacing: 0.04em;
+  color: #fff9ec;
+}
+
+.title-christmas {
+  display: block;
+  font-style: normal;
+  font-size: clamp(18px, 4.9vw, 26px);
+  letter-spacing: 0.28em;
+  margin-right: -0.28em;
+  text-transform: uppercase;
+  color: #f7e4bc;
+  margin-top: 8px;
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .title-merry {
+    font-size: clamp(38px, 5.1dvh, 54px);
+  }
+  .title-christmas {
+    font-size: clamp(18px, 2.4dvh, 25px);
+  }
+}
+
+/* Understated Signature at Bottom Edge */
+.poster-colophon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(22px, env(safe-area-inset-bottom) + 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 1.5s ease 1.25s,
+    transform 1.5s var(--ease-reveal) 1.25s;
+}
+
+body[data-finale="true"] .poster-colophon {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Pure-Graphic Next-Card Arrow Button (Bottom-Right, zero text) */
+.next-scene-btn {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right) + 8px);
+  bottom: max(16px, env(safe-area-inset-bottom) + 8px);
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 232, 0.24);
+  background: rgba(14, 22, 36, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 1.4s ease 1.15s,
+    transform 1.4s var(--ease-reveal) 1.15s,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+body[data-finale="true"] .next-scene-btn {
+  opacity: 0.88;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.next-scene-btn:hover {
+  opacity: 1;
+  background: rgba(18, 28, 46, 0.56);
+  border-color: rgba(245, 211, 136, 0.58);
+}
+
+.next-scene-btn:active {
+  transform: scale(0.94);
+}
+
+.next-arrow {
+  width: 16px;
+  height: 11px;
+  stroke: var(--gold-foil);
+  stroke-width: 1.3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--ease-silk);
+}
+
+.next-scene-btn:hover .next-arrow {
+  transform: translateX(2px);
+}
+
+.colophon-rule {
+  width: 22px;
+  height: 1px;
+  background: rgba(251, 244, 227, 0.45);
+}
+
+.colophon-sign {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.44em;
+  margin-right: -0.44em;
+  color: rgba(255, 250, 238, 0.94);
+  text-shadow:
+    0 1px 5px rgba(6, 12, 22, 0.72),
+    0 2px 14px rgba(6, 12, 22, 0.65);
+}
+
+/* ---------- Refined Editorial 3-Scene Switcher UI (Top-Left) ---------- */
+.scene-switcher {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top) + 6px);
+  left: max(14px, env(safe-area-inset-left) + 6px);
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(16, 24, 38, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 248, 232, 0.16);
+}
+
+.scene-tab {
+  position: relative;
+  min-width: 30px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: rgba(255, 248, 232, 0.56);
+  cursor: pointer;
+  padding: 0 6px;
+  border-radius: 999px;
+  transition: color 0.35s ease, background 0.35s ease;
+}
+
+.scene-tab:hover {
+  color: rgba(255, 248, 232, 0.92);
+}
+
+.scene-tab.is-current {
+  color: #fff8e6;
+  background: rgba(255, 245, 218, 0.16);
+}
+
+.scene-tab.is-current::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-foil);
+  transform: translateX(-50%);
+}
+
+.scene-sep {
+  width: 1px;
+  height: 10px;
+  background: rgba(255, 248, 232, 0.16);
+}
+
+/* ---------- Minimalist Corner Graphic Marks (Top-Right) ---------- */
+.corner-marks {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top) + 6px);
+  right: max(14px, env(safe-area-inset-right) + 6px);
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.graphic-mark {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: rgba(16, 24, 38, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 248, 232, 0.14);
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 7px;
+  opacity: 0.72;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-silk), background 0.35s ease;
+}
+
+.graphic-mark:hover {
+  opacity: 1;
+  background: rgba(16, 24, 38, 0.48);
+  transform: scale(1.06);
+}
+
+.graphic-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sound-mark .mark-star,
+.replay-mark path {
+  fill: #fff8e6;
+}
+
+.sound-mark .mark-slash {
+  stroke: #fff8e6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sound-mark[data-muted="true"] .mark-slash {
+  opacity: 0.95;
+}
