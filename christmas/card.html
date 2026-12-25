@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Merry Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-scene="1" data-finale="false" data-nosign="true">
+  <!-- Ambient softly blurred backdrop (visible only on wide desktop monitors) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div id="ambient-a" class="ambient-layer is-active"></div>
+    <div id="ambient-b" class="ambient-layer"></div>
+  </div>
+
+  <!-- Mobile-first 9:16 Borderless Art Stage -->
+  <main id="stage" class="stage" aria-label="Interactive Christmas Cards">
+    <canvas id="scene-canvas" class="scene-canvas"></canvas>
+
+    <!-- Borderless Graphic-Design Finale Overlay (Unsigned Edition — No HAKU) -->
+    <section id="poster-finale" class="poster-finale" aria-hidden="true">
+      <div id="crown-star-anchor" class="crown-star-anchor" aria-hidden="true">
+        <svg class="crown-star-svg" viewBox="0 0 120 130">
+          <defs>
+            <radialGradient id="crownHalo" cx="50%" cy="46%" r="48%">
+              <stop offset="0%" stop-color="#fff9e2" stop-opacity="0.92" />
+              <stop offset="32%" stop-color="#f5cf7a" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#f5cf7a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle class="star-halo" cx="60" cy="56" r="44" fill="url(#crownHalo)" />
+          <circle class="star-orbit" cx="60" cy="56" r="20" fill="none" stroke="#f7e6bf" stroke-width="0.65" opacity="0.52" />
+          <path class="star-ray-main" d="M60 12 L61.7 54.3 L100 56 L61.7 57.7 L60 100 L58.3 57.7 L20 56 L58.3 54.3 Z" fill="#fff8e3" />
+          <path class="star-ray-sub" d="M60 35 L61.1 54.9 L81 56 L61.1 57.1 L60 77 L58.9 57.1 L39 56 L58.9 54.9 Z" fill="#f7d68a" transform="rotate(45 60 56)" opacity="0.88" />
+          <line class="star-stem" x1="60" y1="100" x2="60" y2="124" stroke="#f7e5be" stroke-width="0.65" opacity="0.55" />
+          <circle cx="60" cy="56" r="2.5" fill="#ffffff" />
+        </svg>
+      </div>
+
+      <header class="poster-type">
+        <div class="poster-kicker">
+          <span class="kicker-rule"></span>
+          <span class="kicker-dot"></span>
+          <span class="kicker-meta">12 · 25</span>
+          <span class="kicker-dot"></span>
+          <span class="kicker-rule kicker-rule-r"></span>
+        </div>
+        <h1 class="poster-title">
+          <span class="title-merry">Merry</span>
+          <span class="title-christmas">Christmas</span>
+        </h1>
+      </header>
+
+      <button id="next-scene-btn" class="next-scene-btn" type="button" aria-label="Next card">
+        <svg class="next-arrow" viewBox="0 0 20 12" aria-hidden="true">
+          <line x1="1" y1="6" x2="17" y2="6" />
+          <polyline points="12.5 1.5 17.5 6 12.5 10.5" />
+        </svg>
+      </button>
+    </section>
+
+    <nav class="scene-switcher" aria-label="Switch Christmas Scene">
+      <button class="scene-tab is-current" data-scene="1" type="button" aria-pressed="true">01</button>
+      <span class="scene-sep" aria-hidden="true"></span>
+      <button class="scene-tab" data-scene="2" type="button" aria-pressed="false">02</button>
+      <span class="scene-sep" aria-hidden="true"></span>
+      <button class="scene-tab" data-scene="3" type="button" aria-pressed="false">03</button>
+    </nav>
+
+    <div class="corner-marks">
+      <button id="replay-mark" class="graphic-mark replay-mark" type="button" aria-label="Replay current scene">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4.5 A7.5 7.5 0 1 0 19.5 12 A5.8 5.8 0 0 1 12 4.5 Z" />
+        </svg>
+      </button>
+      <button id="sound-mark" class="graphic-mark sound-mark" type="button" aria-label="Toggle sound" data-muted="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="mark-star" d="M12 4 L13.4 10.6 L20 12 L13.4 13.4 L12 20 L10.6 13.4 L4 12 L10.6 10.6 Z" />
+          <line class="mark-slash" x1="5" y1="19" x2="19" y2="5" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

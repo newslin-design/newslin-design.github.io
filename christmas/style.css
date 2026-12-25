@@ -155,6 +155,10 @@ body[data-scene="2"] .poster-finale::before {
   );
 }
 
+body[data-nosign="true"] .poster-finale::after {
+  display: none;
+}
+
 body[data-mode="night"] .poster-finale,
 body[data-finale="true"] .poster-finale {
   opacity: 1;
