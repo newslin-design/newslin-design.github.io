@@ -1,0 +1,544 @@
+/* ============================================================
+   12·28 Traveler's Ruins RPG × 3D Point-Cloud Birthday Cake
+   Mobile-First 9:16 · Zero Clunky UI · Borderless Typography
+   ============================================================ */
+
+:root {
+  --champagne: #fff7e6;
+  --champagne-soft: rgba(255, 245, 224, 0.85);
+  --amber-foil: #f6cb78;
+  --terracotta: #eb8f56;
+  --aqua-glow: #7be8dc;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1718;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Soft Ambient Backdrop (Desktop Margins Only) ---------- */
+.ambient-bg {
+  position: fixed;
+  inset: -44px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(44px) saturate(1.1) brightness(0.4);
+  transform: scale(1.12);
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-silk);
+}
+
+.ambient-layer.is-active {
+  opacity: 1;
+}
+
+/* ---------- Main 9:16 Stage ---------- */
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #132221;
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .stage {
+    height: min(96dvh, 980px);
+    width: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    box-shadow:
+      0 34px 96px rgba(4, 12, 14, 0.66),
+      0 0 0 1px rgba(255, 248, 232, 0.11);
+  }
+}
+
+.scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* ============================================================
+   Borderless Editorial Finale Overlay (Zero Frame, Subtle Scrim)
+   ============================================================ */
+.poster-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-silk);
+}
+
+body[data-finale="true"] .poster-finale {
+  opacity: 1;
+}
+
+/* Subtle edge-less dark gradient behind top Happy Birthday typography */
+.poster-finale::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 86% 24% at 50% 13%,
+    rgba(6, 16, 22, 0.54) 0%,
+    rgba(6, 16, 22, 0.22) 55%,
+    rgba(6, 16, 22, 0) 100%
+  );
+}
+
+/* Subtle edge-less bottom gradient behind HAKU signature */
+.poster-finale::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(6, 15, 20, 0.5) 0%,
+    rgba(6, 15, 20, 0.16) 54%,
+    rgba(6, 15, 20, 0) 100%
+  );
+}
+
+body[data-nosign="true"] .poster-finale::after {
+  display: none;
+}
+
+.poster-type,
+.poster-colophon {
+  z-index: 2;
+}
+
+/* High-Contrast Editorial Typography Lockup (floats neatly above the 3D particle cake) */
+.poster-type {
+  position: absolute;
+  top: 7.5%;
+  left: 7%;
+  right: 7%;
+  text-align: center;
+  color: var(--champagne);
+  transform: translateY(14px);
+  opacity: 0;
+  filter: blur(5px);
+  transition:
+    transform 1.8s var(--ease-reveal) 0.45s,
+    opacity 1.6s ease 0.45s,
+    filter 1.6s ease 0.45s;
+}
+
+body[data-finale="true"] .poster-type {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+}
+
+.poster-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.kicker-rule {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber-foil));
+  opacity: 0.85;
+}
+
+.kicker-rule-r {
+  background: linear-gradient(270deg, transparent, var(--amber-foil));
+}
+
+.kicker-dot {
+  display: inline-block;
+  width: 3.5px;
+  height: 3.5px;
+  background: var(--terracotta);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(235, 143, 86, 0.78);
+}
+
+.kicker-meta {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: clamp(11px, 2.7vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+  color: var(--champagne-soft);
+}
+
+.poster-title {
+  font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  font-weight: 300;
+  line-height: 0.94;
+  text-shadow:
+    0 1px 10px rgba(5, 14, 20, 0.65),
+    0 4px 26px rgba(5, 14, 20, 0.6);
+}
+
+.title-happy {
+  display: block;
+  font-style: italic;
+  font-size: clamp(36px, 9.8vw, 52px);
+  letter-spacing: 0.04em;
+  color: #fffaf0;
+}
+
+.title-birthday {
+  display: block;
+  font-style: normal;
+  font-size: clamp(18px, 4.9vw, 26px);
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  text-transform: uppercase;
+  color: #f9dfb0;
+  margin-top: 7px;
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .title-happy {
+    font-size: clamp(38px, 5.0dvh, 52px);
+  }
+  .title-birthday {
+    font-size: clamp(18px, 2.4dvh, 25px);
+  }
+}
+
+/* Understated Signature at Bottom Edge */
+.poster-colophon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(22px, env(safe-area-inset-bottom) + 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 1.5s ease 1.05s,
+    transform 1.5s var(--ease-reveal) 1.05s;
+}
+
+body[data-finale="true"] .poster-colophon {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.colophon-rule {
+  width: 22px;
+  height: 1px;
+  background: rgba(255, 245, 224, 0.45);
+}
+
+.colophon-sign {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.44em;
+  margin-right: -0.44em;
+  color: rgba(255, 250, 238, 0.94);
+  text-shadow:
+    0 1px 5px rgba(5, 14, 20, 0.78),
+    0 2px 14px rgba(5, 14, 20, 0.68);
+}
+
+/* ---------- Minimalist Corner Graphic Marks (Zero Text) ---------- */
+.left-marks {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top) + 6px);
+  left: max(14px, env(safe-area-inset-left) + 6px);
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.corner-marks {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top) + 6px);
+  right: max(14px, env(safe-area-inset-right) + 6px);
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.graphic-mark {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 248, 232, 0.18);
+  background: rgba(12, 24, 26, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 7px;
+  opacity: 0.82;
+  transition:
+    opacity 0.4s ease,
+    transform 0.35s var(--ease-silk),
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.graphic-mark:hover {
+  opacity: 1;
+  background: rgba(14, 30, 32, 0.56);
+  transform: scale(1.06);
+}
+
+.graphic-mark:active {
+  transform: scale(0.93);
+}
+
+.graphic-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Day / Night Tetra Switcher */
+.time-mark .icon-sun circle,
+.time-mark .icon-sun line {
+  fill: none;
+  stroke: #fff7e2;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: opacity 0.4s ease;
+}
+
+.time-mark .icon-moon {
+  fill: #ffe5a3;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.time-mark[data-time="night"] {
+  border-color: rgba(123, 232, 220, 0.45);
+  background: rgba(10, 22, 34, 0.52);
+  box-shadow: 0 0 14px rgba(123, 232, 220, 0.25);
+}
+
+.time-mark[data-time="night"] .icon-sun {
+  opacity: 0;
+}
+
+.time-mark[data-time="night"] .icon-moon {
+  opacity: 1;
+}
+
+/* Gentle inviting pulse on Day/Night switcher once the stone bridge is raised! */
+.time-mark.is-hinting {
+  border-color: rgba(246, 203, 120, 0.72);
+  box-shadow: 0 0 18px rgba(246, 203, 120, 0.42);
+  animation: hintPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* 3D Particle Morph Mark (appears once finale starts) */
+.morph-mark {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.84);
+}
+
+body[data-finale="true"] .morph-mark {
+  opacity: 0.84;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.morph-mark circle {
+  fill: #ffe8b2;
+}
+
+/* Replay (crisp circular arrow, not moon!) & Sound Marks */
+.replay-mark .replay-arc,
+.replay-mark .replay-head {
+  fill: none;
+  stroke: #fff7e6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-mark .mark-star {
+  fill: #fff7e6;
+}
+
+.sound-mark .mark-slash {
+  stroke: #fff7e6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sound-mark[data-muted="true"] .mark-slash {
+  opacity: 0.95;
+}
+
+/* ---------- Delicate Floating Japanese RPG Story Bubble (Bottom-Center) ---------- */
+.story-toast {
+  position: absolute;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom) + 14px);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(88%, 350px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(15, 28, 30, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 246, 224, 0.24);
+  box-shadow: 0 12px 32px rgba(4, 12, 14, 0.36);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 12px) scale(0.96);
+  transition:
+    opacity 0.42s var(--ease-silk),
+    transform 0.48s var(--ease-reveal);
+}
+
+.story-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+body[data-finale="true"] .story-toast {
+  bottom: max(56px, env(safe-area-inset-bottom) + 46px);
+}
+
+.story-icon-wrap {
+  display: none;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 248, 232, 0.16);
+  border: 1px solid rgba(246, 203, 120, 0.52);
+  place-items: center;
+  padding: 3px;
+}
+
+.story-toast.has-icon .story-icon-wrap {
+  display: grid;
+  animation: iconPop 0.55s var(--ease-reveal);
+}
+
+@keyframes iconPop {
+  0% { transform: scale(0.3) rotate(-14deg); }
+  70% { transform: scale(1.16) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.story-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.story-text {
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  font-size: clamp(12.5px, 3.4vw, 14px);
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: 0.04em;
+  color: #fff9eb;
+  text-shadow: 0 1px 4px rgba(4, 12, 14, 0.45);
+}
+
+/* ---------- Minimalist Collected Item Medallions (Top-Center Pouch) ---------- */
+.item-pouch {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top) + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 13;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+body[data-finale="true"] .item-pouch {
+  opacity: 0;
+}
+
+.pouch-slot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(14, 28, 30, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(246, 203, 120, 0.5);
+  box-shadow: 0 4px 14px rgba(4, 12, 14, 0.3);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  animation: iconPop 0.55s var(--ease-reveal);
+}
+
+.pouch-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
